@@ -29,12 +29,35 @@ class Admin {
 	public Admin_Banner $admin_banner;
 
 	/**
+	 * Command palette helper instance.
+	 *
+	 * @since 3.0.0
+	 *
+	 * @var Command_Palette
+	 */
+	public Command_Palette $command_palette;
+
+	/**
 	 * Main constructor class.
 	 *
 	 * @since 2.10.1
 	 */
 	public function __construct() {
-		$this->admin_banner = new Admin_Banner( $this->get_admin_banner_config() );
+		$this->admin_banner    = new Admin_Banner( $this->get_admin_banner_config() );
+		$this->command_palette = new Command_Palette(
+			array(
+				'prefix'        => 'settings_api',
+				'product_label' => __( 'Settings API', 'settings-api' ),
+				'commands'      => array(
+					array(
+						'slug'            => 'documentation',
+						'label'           => __( 'Read integration documentation', 'settings-api' ),
+						'url'             => 'https://webberzone.github.io/Settings_API/',
+						'open_in_new_tab' => true,
+					),
+				),
+			)
+		);
 	}
 
 	/**

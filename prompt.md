@@ -31,14 +31,14 @@ Establish these five values from the plugin (ask the user only for what you cann
    | `class-settings.php`, `class-metabox.php`, `sidebar.php` | `includes/admin/` |
    | `class-options-api.php` | `includes/` |
    | `util/class-hook-registry.php` | `includes/util/` |
-   | `class-admin.php`, `class-admin-banner.php`, `css/` | `includes/admin/` — only if the admin banner is wanted |
+   | `class-admin.php`, `class-admin-banner.php`, `class-command-palette.php`, `css/`, `js/command-palette{.min}.js` | `includes/admin/` — if the admin banner and/or command palette are wanted |
 
    Match the plugin's existing directory conventions where they differ from the suggestions.
 
 3. **Rename the namespaces.** Replace the root segment `WebberZone\Settings_API` with the plugin's own namespace:
 
    - `settings/*.php` → `<Root>\Admin\Settings`
-   - `class-settings.php`, `class-metabox.php`, `class-admin.php`, `class-admin-banner.php` → `<Root>\Admin`
+   - `class-settings.php`, `class-metabox.php`, `class-admin.php`, `class-admin-banner.php`, `class-command-palette.php` → `<Root>\Admin`
    - `class-options-api.php` → `<Root>`
    - `util/class-hook-registry.php` → `<Root>\Util`
 

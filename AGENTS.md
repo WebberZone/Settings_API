@@ -50,8 +50,10 @@ Settings_API/
 ├── class-metabox.php            # Example post-metabox integration (copy and customise)
 ├── class-admin.php              # Example admin bootstrap wiring the admin banner
 ├── class-admin-banner.php       # Reusable admin banner / quick-links header
+├── class-command-palette.php    # wp-admin command palette helper
 ├── sidebar.php                  # Sidebar partial shown on settings pages
 ├── css/                         # Admin banner styles (+ RTL and .min variants)
+├── js/                          # command-palette.js (+ .min), shared registrar
 ├── util/
 │   └── class-hook-registry.php  # Deduplication wrapper around add_action / add_filter
 └── settings/
@@ -71,7 +73,7 @@ Settings_API/
 | File | Namespace |
 |---|---|
 | `settings/*.php` | `WebberZone\Settings_API\Admin\Settings` |
-| `class-settings.php`, `class-metabox.php`, `class-admin.php`, `class-admin-banner.php` | `WebberZone\Settings_API\Admin` |
+| `class-settings.php`, `class-metabox.php`, `class-admin.php`, `class-admin-banner.php`, `class-command-palette.php` | `WebberZone\Settings_API\Admin` |
 | `class-options-api.php` | `WebberZone\Settings_API` |
 | `util/class-hook-registry.php` | `WebberZone\Settings_API\Util` |
 

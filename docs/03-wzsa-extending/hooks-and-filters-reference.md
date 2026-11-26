@@ -75,6 +75,14 @@ These use the `FILTER_PREFIX` constant on your copy of `Options_API`, which shou
 | `{$prefix}_wizard_completion_buttons` | filter | `$buttons`, `$prefix` |
 | `{$prefix}_wizard_version` | filter | `$version`, `$prefix` |
 
+## Command palette
+
+| Hook | Type | Arguments |
+|---|---|---|
+| `{$prefix}_command_palette_commands` | filter | `$commands` |
+
+Registered by `Command_Palette::get_commands()` after sanitization. Append or replace entries before they are sent to JavaScript.
+
 ## Example controller
 
 These live in `class-settings.php`, the reference implementation you copy, so they exist only if you keep them.

@@ -28,8 +28,10 @@ Settings_API/
 ├── class-metabox.php             # Example post-metabox integration
 ├── class-admin.php               # Example admin bootstrap wiring the banner
 ├── class-admin-banner.php        # Reusable admin banner / quick-links header
+├── class-command-palette.php     # wp-admin command palette helper
 ├── sidebar.php                   # Sidebar partial shown on settings pages
 ├── css/                          # Admin banner styles (+ RTL and .min variants)
+├── js/                           # command-palette.js (+ .min)
 ├── util/
 │   └── class-hook-registry.php   # Deduplicating wrapper around add_action / add_filter
 └── settings/
@@ -49,7 +51,7 @@ Settings_API/
 | File | Namespace |
 |---|---|
 | `settings/*.php` | `WebberZone\Settings_API\Admin\Settings` |
-| `class-settings.php`, `class-metabox.php`, `class-admin.php`, `class-admin-banner.php` | `WebberZone\Settings_API\Admin` |
+| `class-settings.php`, `class-metabox.php`, `class-admin.php`, `class-admin-banner.php`, `class-command-palette.php` | `WebberZone\Settings_API\Admin` |
 | `class-options-api.php` | `WebberZone\Settings_API` |
 | `util/class-hook-registry.php` | `WebberZone\Settings_API\Util` |
 
@@ -67,6 +69,7 @@ When you copy the library into a plugin, rename the root namespace segment (`Web
 | `Metabox_API` | Renders and saves a post metabox from the same field definitions. |
 | `Hook_Registry` | Static registry that prevents duplicate `add_action` / `add_filter` registrations. |
 | `Admin_Banner` | Renders a branded header with quick links at the top of your admin screens. |
+| `Command_Palette` | Registers explicit Cmd+K navigation and safe AJAX actions on WordPress 6.9+. |
 
 `class-settings.php`, `class-metabox.php`, and `class-admin.php` are **example implementations**, not library core. Copy one, rename the class, and fill in your own field definitions.
 
