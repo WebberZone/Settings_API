@@ -81,7 +81,7 @@ These use the `FILTER_PREFIX` constant on your copy of `Options_API`, which shou
 |---|---|---|
 | `{$prefix}_command_palette_commands` | filter | `$commands` |
 
-Registered by `Command_Palette::get_commands()` after sanitization. Append or replace entries before they are sent to JavaScript.
+Applied in `Command_Palette::get_commands()` before sanitization. Append or replace raw definitions before they are validated and sent to JavaScript.
 
 ## Example controller
 
