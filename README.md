@@ -17,8 +17,9 @@ Settings_API/
 ├── class-admin-banner.php        # Reusable admin banner / quick-links header
 ├── class-command-palette.php     # wp-admin command palette helper
 ├── sidebar.php                   # Sidebar partial shown on settings pages
-├── css/                          # Admin banner styles (+ RTL and .min variants)
-├── js/                           # command-palette.js (+ .min), shared registrar
+├── class-dialog.php              # Shared accessible confirmation dialog
+├── css/                          # Admin banner and dialog styles (+ minified variants)
+├── js/                           # command-palette.js and dialog.js (+ minified variants)
 ├── util/
 │   └── class-hook-registry.php   # Deduplicating wrapper around add_action / add_filter
 └── settings/
@@ -55,7 +56,7 @@ Bring the following into your plugin, keeping the relative layout:
 | `class-settings.php`, `class-metabox.php`, `sidebar.php` | `includes/admin/` |
 | `class-options-api.php` | `includes/` |
 | `util/class-hook-registry.php` | `includes/util/` |
-| `class-admin.php`, `class-admin-banner.php`, `class-command-palette.php`, `css/`, `js/command-palette{.min}.js` | `includes/admin/` — banner and/or command palette |
+| `class-admin.php`, `class-admin-banner.php`, `class-command-palette.php`, `class-dialog.php`, `css/`, `js/` | `includes/admin/` — settings dialog, banner and/or command palette |
 
 ### 2. Rename the namespace
 
@@ -64,7 +65,7 @@ Replace `WebberZone\Settings_API` with your plugin's root namespace throughout:
 | File | Namespace to rename |
 |---|---|
 | `settings/*.php` | `WebberZone\Settings_API\Admin\Settings` |
-| `class-settings.php`, `class-metabox.php`, `class-admin.php`, `class-admin-banner.php`, `class-command-palette.php` | `WebberZone\Settings_API\Admin` |
+| `class-settings.php`, `class-metabox.php`, `class-admin.php`, `class-admin-banner.php`, `class-command-palette.php`, `class-dialog.php` | `WebberZone\Settings_API\Admin` |
 | `class-options-api.php` | `WebberZone\Settings_API` |
 | `util/class-hook-registry.php` | `WebberZone\Settings_API\Util` |
 
@@ -180,13 +181,14 @@ $title = my_plugin_get_option( 'toc_title', __( 'Table of Contents', 'my-plugin'
 | Setup wizard | `Settings_Wizard_API` with a `steps` array | [Setup wizard](https://webberzone.github.io/Settings_API/docs/03-wzsa-extending/setup-wizard-api/) |
 | Admin banner | `Admin_Banner` with quick links, hooked to `in_admin_header` | [Admin banner](https://webberzone.github.io/Settings_API/docs/03-wzsa-extending/admin-banner/) |
 | Command palette | `Command_Palette` registers explicit Cmd+K navigation and safe AJAX actions on WordPress 6.9+ | [Command palette](https://webberzone.github.io/Settings_API/docs/03-wzsa-extending/command-palette/) |
+| Confirmation dialog | `Dialog` provides a shared accessible modal confirmation and form-submit integration | [Confirmation dialog](https://webberzone.github.io/Settings_API/docs/03-wzsa-extending/dialog/) |
 | Duplicate-safe hooks | `Hook_Registry::add_action()` / `add_filter()` | [Hook Registry](https://webberzone.github.io/Settings_API/docs/03-wzsa-extending/hook-registry/) |
 
 Every hook the library fires is namespaced with your prefix — `{$prefix}_settings_sanitize`, `{$prefix}_after_setting_output`, `{$prefix}_settings_defaults`, and the rest are listed in the [hooks and filters reference](https://webberzone.github.io/Settings_API/docs/03-wzsa-extending/hooks-and-filters-reference/).
 
 ## Keeping your copy up to date
 
-Because the library is copy-pasted, upstream fixes have to be propagated by hand. This repository is canonical for `settings/*.php`, `class-admin-banner.php`, and `class-command-palette.php` (with `js/command-palette{.min}.js`). Shared PHP is never byte-identical — namespaces and per-plugin `@since` tags differ — but the CSS and JS should be.
+Because the library is copy-pasted, upstream fixes have to be propagated by hand. This repository is canonical for `settings/*.php`, `class-admin-banner.php`, `class-dialog.php`, and `class-command-palette.php`, plus the dialog and command palette assets. Shared PHP is never byte-identical — namespaces and per-plugin `@since` tags differ — but shared CSS and JS should be.
 
 ## Contributing & support
 

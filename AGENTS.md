@@ -51,9 +51,10 @@ Settings_API/
 ├── class-admin.php              # Example admin bootstrap wiring the admin banner
 ├── class-admin-banner.php       # Reusable admin banner / quick-links header
 ├── class-command-palette.php    # wp-admin command palette helper
+├── class-dialog.php             # Shared accessible confirmation dialog
 ├── sidebar.php                  # Sidebar partial shown on settings pages
-├── css/                         # Admin banner styles (+ RTL and .min variants)
-├── js/                          # command-palette.js (+ .min), shared registrar
+├── css/                         # Admin banner and dialog styles (+ .min variants)
+├── js/                          # command-palette.js and dialog.js (+ .min)
 ├── util/
 │   └── class-hook-registry.php  # Deduplication wrapper around add_action / add_filter
 └── settings/
@@ -138,7 +139,7 @@ Static registry wrapping `add_action`/`add_filter` to prevent duplicate registra
 
 ## How consuming plugins integrate the library
 
-1. Copy the `settings/` directory, `util/class-hook-registry.php`, and the example controller file(s) into the plugin.
+1. Copy the `settings/` directory, `util/class-hook-registry.php`, `class-dialog.php`, and its CSS/JS assets into the plugin. Also copy the example controller file(s) you need.
 2. Update the namespace, `$prefix` (e.g. `crp`, `bsearch`), `$settings_key`, text domain, and menu slugs.
 3. Implement `get_registered_settings()` returning the field-definition array, and `initialise_settings()` to instantiate `Settings_API`.
 4. Hook instantiation to `admin_menu` or `plugins_loaded`:

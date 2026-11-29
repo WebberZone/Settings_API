@@ -9,7 +9,7 @@ order: 6
 
 [kbtoc]
 
-Copy `class-command-palette.php` and `js/command-palette{.min}.js` into the plugin’s admin directory. Change the PHP namespace and keep the JavaScript identical across consumers. The integration runs on WordPress 6.9+ where Core enqueues its admin palette. Network admin requires `allow_network` and capabilities appropriate to the network scope.
+Copy `class-command-palette.php`, `class-dialog.php`, and `js/command-palette{.min}.js`, `js/dialog{.min}.js`, and `css/dialog{.min}.css` into the plugin’s admin directory. Change the PHP namespaces and keep the JavaScript and CSS identical across consumers. The integration runs on WordPress 6.9+ where Core enqueues its admin palette. Network admin requires `allow_network` and capabilities appropriate to the network scope.
 
 ## Navigation
 
@@ -36,7 +36,11 @@ Use the full product name without “WebberZone” in `product_label` and put ab
 
 ## AJAX actions
 
-Set `type` to `action` and provide `ajax_action`, `nonce_action`, `nonce_field`, `confirm_message`, `success_message`, and `error_message`. Translate the three messages in the consuming plugin. Use an existing authenticated handler for a safe, idempotent operation. The handler must independently check its nonce and capability and respond using `wp_send_json_success()` or `wp_send_json_error()`. The registrar posts the action and nonce. Cancellation sends no request. The client blocks concurrent requests for the same command and displays and announces the outcome. Keep destructive and batch operations on their dedicated admin screens.
+Set `type` to `action` and provide `ajax_action`, `nonce_action`, `nonce_field`, `confirm_message`, `success_message`, and `error_message`. Translate these messages in the consuming plugin. Add `confirm_title`, `confirm_label`, and `cancel_label` to localise the dialog title and both actions; set `destructive` for an operation with lasting consequences. The shared dialog uses native `<dialog>` modal behavior, starts focus on Cancel, supports Escape and keyboard focus cycling, and restores focus to the palette trigger. Cancellation sends no request. The client blocks concurrent requests for the same command and announces the result. Keep destructive and batch operations on their dedicated admin screens.
+
+The same dialog helper handles submit buttons marked with `data-wz-confirm` in Settings API forms. Provide `data-wz-confirm-title`, `data-wz-confirm-label`, and `data-wz-cancel-label` with translated text. Confirmation resumes submission with `requestSubmit()` so browser validation and the submit button value are retained. Use it for actions that need explicit confirmation, including settings resets; use WordPress notices or status messages for ordinary success and error feedback. Do not replace `window.confirm` globally.
+
+When integrating the Settings API, copy `class-dialog.php` and its three assets into the plugin’s `includes/admin/` paths. Keep the shared assets identical across plugins and load them through `Dialog::enqueue_assets()`. The dialog feature-detects `<dialog>` and falls back to the browser prompt only when modal dialog support is unavailable.
 
 ## Extensions and asset compatibility
 

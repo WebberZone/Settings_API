@@ -19,7 +19,8 @@ Bring the following into your plugin, keeping the relative layout:
 - `util/class-hook-registry.php`.
 - `class-options-api.php`.
 - `class-settings.php` and, if you need post metaboxes, `class-metabox.php`.
-- `sidebar.php`, plus `class-admin-banner.php`, `class-command-palette.php`, `css/`, and `js/command-palette{.min}.js` if you want the admin banner and/or command palette.
+- `class-dialog.php` and `css/dialog{.min}.css`, `js/dialog{.min}.js` for the Settings API's accessible reset confirmation.
+- `sidebar.php`, plus `class-admin-banner.php` and `class-command-palette.php` with their assets if you want the admin banner and/or command palette.
 
 A typical destination is `includes/admin/settings/` for the `settings/` directory and `includes/admin/` for the example controllers.
 
@@ -102,4 +103,4 @@ function my_plugin_get_option( $key = '', $default_value = null ) {
 
 ## Keeping the copy in sync
 
-Because the library is copy-pasted, an upstream fix has to be propagated by hand. The `Settings_API` repository is the canonical source for `settings/*.php`, `class-admin-banner.php`, and `class-command-palette.php` (with `js/command-palette{.min}.js`). Shared PHP is never byte-identical (the namespace and the per-plugin `@since` tags differ), but the CSS and JS should be.
+Because the library is copy-pasted, an upstream fix has to be propagated by hand. The `Settings_API` repository is the canonical source for `settings/*.php`, `class-admin-banner.php`, `class-dialog.php`, and `class-command-palette.php`, plus their assets. Shared PHP is never byte-identical (the namespace and the per-plugin `@since` tags differ), but shared CSS and JS should be.

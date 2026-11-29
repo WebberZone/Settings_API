@@ -134,6 +134,9 @@ class Settings {
 			'save_changes'         => esc_html__( 'Save Changes', 'settings-api' ),
 			'reset_settings'       => esc_html__( 'Reset all settings', 'settings-api' ),
 			'reset_button_confirm' => esc_html__( 'Do you really want to reset all these settings to their default values?', 'settings-api' ),
+			'reset_button_title'   => __( 'Reset settings?', 'settings-api' ),
+			'reset_confirm_label'  => __( 'Reset all settings', 'settings-api' ),
+			'cancel_label'         => __( 'Cancel' ),
 			'checkbox_modified'    => esc_html__( 'Modified from default setting', 'settings-api' ),
 		);
 
