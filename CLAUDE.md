@@ -5,7 +5,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Response Rules
 
 - Return only the changed function or section, not the full file
-- No explanation unless asked
 - No suggestions outside the scope of what was asked
 - Skip preamble and trailing summaries
 
@@ -52,8 +51,9 @@ Settings_API/
 ├── class-admin-banner.php       # Reusable admin banner / quick-links header
 ├── class-command-palette.php    # wp-admin command palette helper
 ├── sidebar.php                  # Sidebar partial shown on settings pages
-├── css/                         # Admin banner styles (+ RTL and .min variants)
-├── js/                          # command-palette.js (+ .min), shared registrar
+├── class-dialog.php             # Shared accessible confirmation dialog
+├── css/                         # Admin banner and dialog styles (+ .min variants)
+├── js/                          # command-palette.js and dialog.js (+ .min)
 ├── util/
 │   └── class-hook-registry.php  # Deduplication wrapper around add_action / add_filter
 └── settings/
@@ -73,7 +73,7 @@ Settings_API/
 | File | Namespace |
 |---|---|
 | `settings/*.php` | `WebberZone\Settings_API\Admin\Settings` |
-| `class-settings.php`, `class-metabox.php`, `class-admin.php`, `class-admin-banner.php`, `class-command-palette.php` | `WebberZone\Settings_API\Admin` |
+| `class-settings.php`, `class-metabox.php`, `class-admin.php`, `class-admin-banner.php`, `class-command-palette.php`, `class-dialog.php` | `WebberZone\Settings_API\Admin` |
 | `class-options-api.php` | `WebberZone\Settings_API` |
 | `util/class-hook-registry.php` | `WebberZone\Settings_API\Util` |
 
@@ -81,7 +81,7 @@ When copying into a plugin, rename the root namespace segment (`WebberZone\Setti
 
 ## Key classes and responsibilities
 
-### `Settings_API` (`settings/class-settings-api.php`) — version 2.9.0
+### `Settings_API` (`settings/class-settings-api.php`)
 
 Main entry point. Constructed with `$settings_key` (WordPress option name), `$prefix` (namespaces hooks and JS handles), and `$args` (sections, registered settings, presentation props).
 
@@ -138,7 +138,7 @@ Static registry wrapping `add_action`/`add_filter` to prevent duplicate registra
 
 ## How consuming plugins integrate the library
 
-1. Copy the `settings/` directory, `util/class-hook-registry.php`, and the example controller file(s) into the plugin.
+1. Copy the `settings/` directory, `util/class-hook-registry.php`, `class-dialog.php`, and its CSS/JS assets into the plugin. Also copy the example controller file(s) you need.
 2. Update the namespace, `$prefix` (e.g. `crp`, `bsearch`), `$settings_key`, text domain, and menu slugs.
 3. Implement `get_registered_settings()` returning the field-definition array, and `initialise_settings()` to instantiate `Settings_API`.
 4. Hook instantiation to `admin_menu` or `plugins_loaded`:

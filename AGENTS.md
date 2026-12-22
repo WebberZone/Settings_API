@@ -5,7 +5,6 @@ This file provides guidance to AI coding agents working with code in this reposi
 ## Response Rules
 
 - Return only the changed function or section, not the full file
-- No explanation unless asked
 - No suggestions outside the scope of what was asked
 - Skip preamble and trailing summaries
 
@@ -74,7 +73,7 @@ Settings_API/
 | File | Namespace |
 |---|---|
 | `settings/*.php` | `WebberZone\Settings_API\Admin\Settings` |
-| `class-settings.php`, `class-metabox.php`, `class-admin.php`, `class-admin-banner.php`, `class-command-palette.php` | `WebberZone\Settings_API\Admin` |
+| `class-settings.php`, `class-metabox.php`, `class-admin.php`, `class-admin-banner.php`, `class-command-palette.php`, `class-dialog.php` | `WebberZone\Settings_API\Admin` |
 | `class-options-api.php` | `WebberZone\Settings_API` |
 | `util/class-hook-registry.php` | `WebberZone\Settings_API\Util` |
 
@@ -82,7 +81,7 @@ When copying into a plugin, rename the root namespace segment (`WebberZone\Setti
 
 ## Key classes and responsibilities
 
-### `Settings_API` (`settings/class-settings-api.php`) — version 2.9.0
+### `Settings_API` (`settings/class-settings-api.php`)
 
 Main entry point. Constructed with `$settings_key` (WordPress option name), `$prefix` (namespaces hooks and JS handles), and `$args` (sections, registered settings, presentation props).
 
